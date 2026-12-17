@@ -1,23 +1,94 @@
+import { useCallback, useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { AnalysisScreen } from "@/components/croche/AnalysisScreen";
+import { LandingScreen } from "@/components/croche/LandingScreen";
+import { QuizScreen } from "@/components/croche/QuizScreen";
+import { ResultScreen } from "@/components/croche/ResultScreen";
+import {
+  questionOrder,
+  quizQuestions,
+  type OptionId,
+  type QuestionId,
+  type QuizAnswers,
+} from "@/lib/quiz";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Fio & Forma | Plano Personalizado de Bolsas de Crochê" },
+      {
+        name: "description",
+        content:
+          "Responda 6 perguntas e descubra um plano personalizado para criar bolsas de crochê com acabamento profissional, no seu ritmo.",
+      },
+      { property: "og:title", content: "Fio & Forma | Plano Personalizado de Bolsas de Crochê" },
+      {
+        property: "og:description",
+        content:
+          "Descubra seu estilo, ritmo ideal e o passo a passo para criar bolsas de crochê, mesmo começando do zero.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+type Screen = "landing" | "quiz" | "analysis" | "result";
+
 function Index() {
+  const [screen, setScreen] = useState<Screen>("landing");
+  const [answers, setAnswers] = useState<QuizAnswers>({});
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, [screen, currentQuestion]);
+
+  const finishAnalysis = useCallback(() => setScreen("result"), []);
+
+  function startQuiz() {
+    setScreen("quiz");
+  }
+
+  function answerQuestion(questionId: QuestionId, optionId: OptionId) {
+    setAnswers((previous) => ({ ...previous, [questionId]: optionId }));
+
+    if (currentQuestion === quizQuestions.length - 1) {
+      setScreen("analysis");
+      return;
+    }
+
+    setCurrentQuestion((question) => question + 1);
+  }
+
+  function goBack() {
+    if (currentQuestion === 0) {
+      setScreen("landing");
+      return;
+    }
+
+    setCurrentQuestion((question) => question - 1);
+  }
+
+  const question = quizQuestions[currentQuestion];
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div key={screen} className="animate-screen-enter">
+      {screen === "landing" && <LandingScreen onStart={startQuiz} />}
+      {screen === "quiz" && question && (
+        <QuizScreen
+          key={question.id}
+          question={question}
+          questionIndex={currentQuestion}
+          totalQuestions={questionOrder.length}
+          onAnswer={answerQuestion}
+          onBack={goBack}
+        />
+      )}
+      {screen === "analysis" && <AnalysisScreen onComplete={finishAnalysis} />}
+      {screen === "result" && <ResultScreen answers={answers} />}
     </div>
   );
 }
