@@ -5,6 +5,7 @@ import { AnalysisScreen } from "@/components/croche/AnalysisScreen";
 import { LandingScreen } from "@/components/croche/LandingScreen";
 import { QuizScreen } from "@/components/croche/QuizScreen";
 import { ResultScreen } from "@/components/croche/ResultScreen";
+import { SocialProofScreen } from "@/components/croche/SocialProofScreen";
 import {
   questionOrder,
   quizQuestions,
@@ -35,7 +36,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-type Screen = "landing" | "quiz" | "analysis" | "result";
+type Screen = "landing" | "quiz" | "social-proof" | "analysis" | "result";
 
 function Index() {
   const [screen, setScreen] = useState<Screen>("landing");
@@ -56,7 +57,7 @@ function Index() {
     setAnswers((previous) => ({ ...previous, [questionId]: optionId }));
 
     if (currentQuestion === quizQuestions.length - 1) {
-      setScreen("analysis");
+      setScreen("social-proof");
       return;
     }
 
@@ -87,6 +88,7 @@ function Index() {
           onBack={goBack}
         />
       )}
+      {screen === "social-proof" && <SocialProofScreen onContinue={() => setScreen("analysis")} />}
       {screen === "analysis" && <AnalysisScreen onComplete={finishAnalysis} />}
       {screen === "result" && <ResultScreen answers={answers} />}
     </div>

@@ -3,11 +3,7 @@ import {
   BadgeCheck,
   Check,
   CheckCircle2,
-  Clock3,
-  HeartHandshake,
-  Ruler,
   ShieldCheck,
-  ShoppingBag,
   Sparkles,
   Star,
 } from "lucide-react";
@@ -37,11 +33,6 @@ interface ResultScreenProps {
 
 export function ResultScreen({ answers }: ResultScreenProps) {
   const profile = getResultProfile(answers);
-  const summary = [
-    { label: "Seu nível atual", value: profile.level, icon: Ruler },
-    { label: "Ritmo ideal", value: profile.rhythm, icon: Clock3 },
-    { label: "Estilo recomendado", value: profile.style, icon: ShoppingBag },
-  ];
 
   return (
     <main className="min-h-screen bg-background">
@@ -64,52 +55,6 @@ export function ResultScreen({ answers }: ResultScreenProps) {
               Seu plano com foco em{" "}
               <span className="italic text-primary-light">{profile.focus}</span>
             </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-              {profile.intro}
-            </p>
-          </div>
-
-          <div className="mt-9 grid gap-3.5 md:grid-cols-3">
-            {summary.map((item) => {
-              const Icon = item.icon;
-              return (
-                <article
-                  key={item.label}
-                  className="flex items-center gap-4 rounded-2xl border border-primary/10 bg-card p-4 text-left shadow-soft md:block md:p-5 md:text-center"
-                >
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary md:mx-auto">
-                    <Icon className="size-5" strokeWidth={1.8} aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.13em] text-muted-foreground md:mt-3">
-                      {item.label}
-                    </p>
-                    <p className="mt-1 text-sm font-extrabold leading-5 text-primary md:text-base">
-                      {item.value}
-                    </p>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          <div className="mt-6 rounded-2xl border border-primary/10 bg-card p-5 shadow-soft sm:p-7">
-            <div className="grid gap-4 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-start">
-              <span className="flex size-12 items-center justify-center rounded-full bg-secondary text-primary">
-                <HeartHandshake className="size-6" aria-hidden="true" />
-              </span>
-              <div>
-                <h2 className="font-serif text-2xl leading-tight text-primary">
-                  Seu maior receio não precisa segurar você
-                </h2>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
-                  {profile.fearMessage}
-                </p>
-                <p className="mt-3 border-l-2 border-cta pl-3 text-sm font-semibold leading-6 text-primary">
-                  {profile.startMessage}
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       </section>

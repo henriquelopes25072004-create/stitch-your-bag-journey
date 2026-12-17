@@ -54,16 +54,13 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
               </div>
 
               <h1 className="mt-6 font-serif text-[2.55rem] leading-[1.03] tracking-[-0.035em] text-primary sm:text-5xl lg:text-[3.65rem]">
-                Descubra um jeito simples, relaxante e lucrativo de criar{" "}
-                <span className="italic text-primary-light">Bolsas de Crochê</span> com acabamento
-                profissional de casa
+                Transforme um hobby relaxante em{" "}
+                <span className="italic text-primary-light">Bolsas de Crochê</span> lucrativas no
+                seu tempo livre.
               </h1>
-              <p className="mt-5 text-base font-medium leading-relaxed text-primary sm:text-lg">
-                — mesmo que nunca tenha feito uma peça antes.
-              </p>
               <p className="mx-auto mt-4 max-w-xl text-[0.95rem] leading-7 text-muted-foreground sm:text-base lg:mx-0">
-                Responda a 6 perguntas rápidas e vou montar um plano passo a passo de acordo com o
-                seu tempo e objetivo, sem precisar investir muito no começo.
+                Faça o teste rápido e veja como montar o seu plano — mesmo sem experiência ou muito
+                tempo livre.
               </p>
 
               <button
