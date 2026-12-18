@@ -1,6 +1,4 @@
-import { ArrowRight, Check, Clock3, Heart, ShieldCheck, Sparkles, Star } from "lucide-react";
-
-import { Brand } from "./Brand";
+import { ArrowRight, Star } from "lucide-react";
 
 const heroImage =
   "/__l5e/assets-v1/87c13cd4-14cd-4a7b-a3af-ee9b497388de/bolsa-croche-artesanal.webp";
@@ -42,17 +40,8 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-6xl">
-          <div className="flex justify-center lg:justify-start">
-            <Brand />
-          </div>
-
           <div className="mt-9 grid items-center gap-10 lg:mt-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
             <div className="text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/10 bg-background px-3.5 py-2 text-[0.65rem] font-extrabold tracking-[0.12em] text-primary shadow-xs sm:text-xs">
-                <Sparkles className="size-3.5 shrink-0" aria-hidden="true" />
-                <span>PEÇAS FEITAS À MÃO QUE VIRARAM RENDA EXTRA EM 2026</span>
-              </div>
-
               <h1 className="mt-6 font-serif text-[2.55rem] leading-[1.03] tracking-[-0.035em] text-primary sm:text-5xl lg:text-[3.65rem]">
                 Transforme um hobby relaxante em{" "}
                 <span className="italic text-primary-light">Bolsas de Crochê</span> lucrativas no
@@ -74,16 +63,6 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
                   aria-hidden="true"
                 />
               </button>
-              <div className="mt-4 hidden flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-muted-foreground lg:flex lg:justify-start">
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock3 className="size-4 text-primary" aria-hidden="true" />
-                  Menos de 2 minutos
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="size-4 text-primary" aria-hidden="true" />
-                  Sem compromisso
-                </span>
-              </div>
             </div>
 
             <div className="relative mx-auto w-full max-w-[29rem] lg:mx-0 lg:max-w-none">
@@ -100,23 +79,6 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
                   fetchPriority="high"
                   className="aspect-[4/4.6] w-full object-cover object-[50%_57%] sm:aspect-[4/4.35] lg:aspect-[4/4.7]"
                 />
-                <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-2xl border border-background/70 bg-background/90 p-3.5 text-left shadow-soft backdrop-blur-md sm:inset-x-5 sm:bottom-5">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
-                    <Heart className="size-5" aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-sm font-extrabold text-primary">
-                      Do primeiro ponto à sua bolsa
-                    </p>
-                    <p className="mt-0.5 text-xs text-muted-foreground">
-                      Um passo de cada vez, no seu ritmo.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="absolute -right-2 -top-4 flex size-20 rotate-6 flex-col items-center justify-center rounded-full border-4 border-secondary bg-primary text-center text-[0.62rem] font-bold uppercase tracking-wider text-primary-foreground shadow-soft sm:-right-4 sm:size-24 sm:text-xs">
-                <span>100%</span>
-                <span>online</span>
               </div>
             </div>
 
@@ -132,16 +94,6 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
                   aria-hidden="true"
                 />
               </button>
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-muted-foreground">
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock3 className="size-4 text-primary" aria-hidden="true" />
-                  Menos de 2 minutos
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="size-4 text-primary" aria-hidden="true" />
-                  Sem compromisso
-                </span>
-              </div>
             </div>
           </div>
         </div>
@@ -210,10 +162,6 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
                 aria-hidden="true"
               />
             </button>
-            <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-              <Check className="size-4 text-cta" aria-hidden="true" />
-              Seu resultado aparece na hora, sem cadastro.
-            </p>
           </div>
         </div>
       </section>

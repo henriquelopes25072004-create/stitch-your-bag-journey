@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
 import { Check, Sparkles } from "lucide-react";
 
-import { Brand } from "./Brand";
-
 const messages = [
   "Analisando seu nível e tempo disponível...",
   "Selecionando os modelos de bolsa ideais para o seu perfil...",
@@ -31,11 +29,7 @@ export function AnalysisScreen({ onComplete }: AnalysisScreenProps) {
   return (
     <main className="flex min-h-screen items-center justify-center bg-secondary/60 px-5 py-10">
       <div className="w-full max-w-lg text-center">
-        <div className="flex justify-center">
-          <Brand />
-        </div>
-
-        <div className="mx-auto mt-12 w-full rounded-[2rem] border border-primary/10 bg-card px-6 py-10 shadow-hero sm:px-10 sm:py-12">
+        <div className="mx-auto w-full rounded-[2rem] border border-primary/10 bg-card px-6 py-10 shadow-hero sm:px-10 sm:py-12">
           <div
             className="relative mx-auto size-40"
             role="progressbar"

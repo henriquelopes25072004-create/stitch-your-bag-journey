@@ -17,13 +17,13 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Fio & Forma | Plano Personalizado de Bolsas de Crochê" },
+      { title: "Plano Personalizado de Bolsas de Crochê" },
       {
         name: "description",
         content:
           "Responda 6 perguntas e descubra um plano personalizado para criar bolsas de crochê com acabamento profissional, no seu ritmo.",
       },
-      { property: "og:title", content: "Fio & Forma | Plano Personalizado de Bolsas de Crochê" },
+      { property: "og:title", content: "Plano Personalizado de Bolsas de Crochê" },
       {
         property: "og:description",
         content:
