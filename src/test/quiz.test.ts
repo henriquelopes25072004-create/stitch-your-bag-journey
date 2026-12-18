@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { getResultProfile, type OptionId, type QuizAnswers } from "@/lib/quiz";
+import { getResultProfile, questionOrder, quizQuestions, type OptionId, type QuizAnswers } from "@/lib/quiz";
 
 const baseAnswers: QuizAnswers = {
   level: "a",
@@ -14,7 +14,7 @@ const baseAnswers: QuizAnswers = {
 describe("Personalização do plano", () => {
   it.each([
     ["a", "Renda Extra"],
-    ["b", "Hobby e Terapia"],
+    ["b", "Hobby e Bem-estar"],
     ["c", "Bolsas Exclusivas"],
     ["d", "Relaxamento e Vendas"],
   ] as const)("usa a motivação %s para definir o foco", (motivation, focus) => {
@@ -26,7 +26,7 @@ describe("Personalização do plano", () => {
     expect(getResultProfile({ ...baseAnswers, level: "c" }).level).toBe("Nível intermediário");
   });
 
-  it("resume o ritmo escolhido na quarta pergunta", () => {
+  it("resume o ritmo escolhido na sexta pergunta", () => {
     expect(getResultProfile({ ...baseAnswers, time: "c" }).rhythm).toBe("Aos finais de semana");
   });
 
@@ -51,4 +51,14 @@ describe("Personalização do plano", () => {
     expect(economical.startMessage).toContain("materiais acessíveis");
     expect(complete.startMessage).toContain("bônus");
   });
+});
+
+it("mantém dez perguntas em ordem e personaliza as quatro novas respostas", () => {
+ expect(questionOrder).toHaveLength(10);
+ expect(quizQuestions.map(q => q.id)).toEqual([...questionOrder]);
+ const p = getResultProfile({attempt:"b", supplies:"a", purpose:"c", achievement:"d"});
+ expect(p.experience).toBe("Tentei com vídeos gratuitos");
+ expect(p.supplies).toBe("Ainda não tenho materiais");
+ expect(p.purpose).toBe("Vender por encomenda");
+ expect(p.achievement).toBe("Conseguir minhas primeiras vendas");
 });

@@ -22,7 +22,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Responda 6 perguntas e descubra um plano personalizado para criar bolsas de crochê com acabamento profissional, no seu ritmo.",
+          "Responda 10 perguntas e descubra um plano personalizado para criar bolsas de crochê com acabamento profissional, no seu ritmo.",
       },
       { property: "og:title", content: "Fio & Forma | Plano Personalizado de Bolsas de Crochê" },
       {

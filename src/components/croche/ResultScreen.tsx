@@ -55,6 +55,15 @@ export function ResultScreen({ answers }: ResultScreenProps) {
               Seu plano com foco em{" "}
               <span className="italic text-primary-light">{profile.focus}</span>
             </h1>
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">{profile.intro}</p>
+          <div className="mx-auto mt-7 max-w-xl rounded-2xl border border-primary/15 bg-background p-5 text-left">
+            <h2 className="font-heading font-bold uppercase text-primary text-xl">Seu caminho de aprendizado</h2>
+            <dl className="mt-4 space-y-3 text-sm">
+              {([["Seu nível", profile.level], ["Seu ritmo", profile.rhythm], ["Modelo para começar", profile.style], ["Experiência anterior", profile.experience], ["Materiais", profile.supplies], ["Finalidade", profile.purpose], ["Sua conquista desejada", profile.achievement]] as const).map(([label,value]) => value && <div key={label} className="border-b border-primary/10 pb-2"><dt className="font-bold text-primary">{label}</dt><dd className="text-muted-foreground">{value}</dd></div>)}
+            </dl>
+            <p className="mt-4 text-sm leading-relaxed">{profile.fearMessage}</p>
+            <p className="mt-3 text-sm leading-relaxed">{profile.startMessage}</p>
+          </div>
           </div>
         </div>
       </section>

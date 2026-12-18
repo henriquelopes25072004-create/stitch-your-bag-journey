@@ -2,9 +2,13 @@ export const questionOrder = [
   "level",
   "motivation",
   "style",
-  "time",
+  "attempt",
   "fear",
-  "investment",
+  "time",
+  "supplies",
+  "purpose",
+  "achievement",
+  "investment"
 ] as const;
 
 export type QuestionId = (typeof questionOrder)[number];
@@ -50,162 +54,270 @@ export interface QuizQuestion {
 
 export const quizQuestions: QuizQuestion[] = [
   {
-    id: "level",
-    eyebrow: "Seu ponto de partida",
-    title: "Qual é o seu nível hoje com crochê ou artesanato?",
-    options: [
+    "id": "level",
+    "eyebrow": "Seu ponto de partida",
+    "title": "Qual é sua experiência com crochê?",
+    "options": [
       {
-        id: "a",
-        label: "Nunca fiz nada parecido, quero começar do zero absoluto",
-        icon: "sprout",
+        "id": "a",
+        "label": "Nunca fiz crochê",
+        "icon": "sprout"
       },
       {
-        id: "b",
-        label: "Já fiz alguns pontos básicos, mas nunca finalizei uma bolsa",
-        icon: "stitches",
+        "id": "b",
+        "label": "Conheço alguns pontos básicos",
+        "icon": "stitches"
       },
       {
-        id: "c",
-        label: "Já faço crochê, mas quero melhorar o acabamento e vender mais",
-        icon: "medal",
+        "id": "c",
+        "label": "Já faço peças e quero evoluir",
+        "icon": "medal"
       },
       {
-        id: "d",
-        label: "Só amo bolsas artesanais e quero aprender a fazer as minhas",
-        icon: "heart",
-      },
-    ],
+        "id": "d",
+        "label": "Faço outros artesanatos, mas não crochê",
+        "icon": "heart"
+      }
+    ]
   },
   {
-    id: "motivation",
-    eyebrow: "Seu maior desejo",
-    title: "O que mais te motiva a aprender a fazer bolsas de crochê agora?",
-    options: [
+    "id": "motivation",
+    "eyebrow": "Seu maior desejo",
+    "title": "O que você mais deseja conquistar com o crochê?",
+    "options": [
       {
-        id: "a",
-        label: "Ter uma renda extra trabalhando de casa no meu ritmo",
-        icon: "income",
+        "id": "a",
+        "label": "Uma renda extra trabalhando de casa",
+        "icon": "income"
       },
       {
-        id: "b",
-        label: "Relaxar a mente e ter um hobby gostoso no tempo livre",
-        icon: "relax",
+        "id": "b",
+        "label": "Um hobby para relaxar",
+        "icon": "relax"
       },
       {
-        id: "c",
-        label: "Fazer bolsas exclusivas para mim e presentear quem eu amo",
-        icon: "gift",
+        "id": "c",
+        "label": "Bolsas exclusivas para mim e para presentear",
+        "icon": "gift"
       },
       {
-        id: "d",
-        label: "Juntar relaxamento + venda por encomenda",
-        icon: "orders",
-      },
-    ],
+        "id": "d",
+        "label": "Um hobby que também possa gerar renda",
+        "icon": "orders"
+      }
+    ]
   },
   {
-    id: "style",
-    eyebrow: "Seu estilo",
-    title: "Qual estilo de bolsa você mais gostaria de dominar primeiro?",
-    options: [
+    "id": "style",
+    "eyebrow": "Seu estilo",
+    "title": "Qual tipo de bolsa você gostaria de aprender a fazer?",
+    "options": [
       {
-        id: "a",
-        label: "Bolsas práticas do dia a dia (tiracolo / transversal)",
-        icon: "daily",
+        "id": "a",
+        "label": "Bolsas práticas para o dia a dia",
+        "icon": "daily"
       },
       {
-        id: "b",
-        label: "Bolsas estruturadas e elegantes para passeios ou festas",
-        icon: "elegant",
+        "id": "b",
+        "label": "Bolsas elegantes e estruturadas",
+        "icon": "elegant"
       },
       {
-        id: "c",
-        label: "Bolsas amplas e versáteis (estilo tote / praia / rotina)",
-        icon: "tote",
+        "id": "c",
+        "label": "Bolsas grandes, estilo tote ou praia",
+        "icon": "tote"
       },
       {
-        id: "d",
-        label: "Quero variedade para testar o que vende mais rápido",
-        icon: "variety",
-      },
-    ],
+        "id": "d",
+        "label": "Vários modelos diferentes",
+        "icon": "variety"
+      }
+    ]
   },
   {
-    id: "time",
-    eyebrow: "Sua rotina",
-    title: "Quanto tempo livre por dia você consegue dedicar às suas peças?",
-    options: [
+    "id": "attempt",
+    "eyebrow": "Sua experiência",
+    "title": "Você já tentou aprender crochê antes?",
+    "options": [
       {
-        id: "a",
-        label: "De 20 a 30 minutinhos por dia (enquanto descanso ou vejo TV)",
-        icon: "minutes",
+        "id": "a",
+        "label": "Ainda não, seria minha primeira vez",
+        "icon": "sprout"
       },
       {
-        id: "b",
-        label: "Cerca de 1 hora por dia em dias alternados",
-        icon: "hourglass",
+        "id": "b",
+        "label": "Tentei com vídeos gratuitos",
+        "icon": "help"
       },
       {
-        id: "c",
-        label: "Tenho mais tempo aos finais de semana",
-        icon: "weekend",
+        "id": "c",
+        "label": "Já fiz aulas ou cursos",
+        "icon": "medal"
       },
       {
-        id: "d",
-        label: "Meu tempo varia, preciso de um passo a passo fácil de retomar",
-        icon: "flexible",
-      },
-    ],
+        "id": "d",
+        "label": "Aprendi por conta própria",
+        "icon": "stitches"
+      }
+    ]
   },
   {
-    id: "fear",
-    eyebrow: "Sua maior dúvida",
-    title: "Qual é o seu maior receio na hora de fazer uma bolsa de crochê?",
-    options: [
+    "id": "fear",
+    "eyebrow": "Seu maior desafio",
+    "title": "O que mais dificulta seu aprendizado hoje?",
+    "options": [
       {
-        id: "a",
-        label: "Achar os pontos difíceis ou me embolar no começo",
-        icon: "help",
+        "id": "a",
+        "label": "Entender os pontos e acompanhar as aulas",
+        "icon": "help"
       },
       {
-        id: "b",
-        label: "A bolsa ficar torta, mole ou sem acabamento bonito",
-        icon: "finish",
+        "id": "b",
+        "label": "Conseguir um acabamento bonito",
+        "icon": "finish"
       },
       {
-        id: "c",
-        label: "Não saber quais fios e materiais escolher",
-        icon: "materials",
+        "id": "c",
+        "label": "Escolher os materiais certos",
+        "icon": "materials"
       },
       {
-        id: "d",
-        label: "Não conseguir vender depois que estiver pronta",
-        icon: "sales",
-      },
-    ],
+        "id": "d",
+        "label": "Saber como vender minhas peças",
+        "icon": "sales"
+      }
+    ]
   },
   {
-    id: "investment",
-    eyebrow: "Seu começo ideal",
-    title: "Como você prefere começar sua jornada nas bolsas de crochê?",
-    options: [
+    "id": "time",
+    "eyebrow": "Sua rotina",
+    "title": "Quanto tempo você consegue dedicar ao crochê?",
+    "options": [
       {
-        id: "a",
-        label: "Começando simples e econômico, sem gastar muito de cara",
-        icon: "economy",
+        "id": "a",
+        "label": "20 a 30 minutos por dia",
+        "icon": "minutes"
       },
       {
-        id: "b",
-        label: "Querendo o passo a passo completo com bônus para já lucrar mais rápido",
-        icon: "complete",
+        "id": "b",
+        "label": "Uma hora em dias alternados",
+        "icon": "hourglass"
       },
-    ],
+      {
+        "id": "c",
+        "label": "Aos finais de semana",
+        "icon": "weekend"
+      },
+      {
+        "id": "d",
+        "label": "Meu tempo varia bastante",
+        "icon": "flexible"
+      }
+    ]
   },
+  {
+    "id": "supplies",
+    "eyebrow": "Seus materiais",
+    "title": "Qual é sua situação atual com os materiais?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Ainda não tenho materiais",
+        "icon": "sprout"
+      },
+      {
+        "id": "b",
+        "label": "Tenho fios ou agulhas, mas faltam itens",
+        "icon": "materials"
+      },
+      {
+        "id": "c",
+        "label": "Já tenho o básico para começar",
+        "icon": "stitches"
+      },
+      {
+        "id": "d",
+        "label": "Tenho materiais e quero escolher melhor",
+        "icon": "finish"
+      }
+    ]
+  },
+  {
+    "id": "purpose",
+    "eyebrow": "Seus planos",
+    "title": "O que você gostaria de fazer com suas bolsas prontas?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Usar minhas próprias bolsas",
+        "icon": "daily"
+      },
+      {
+        "id": "b",
+        "label": "Presentear pessoas especiais",
+        "icon": "gift"
+      },
+      {
+        "id": "c",
+        "label": "Vender por encomenda",
+        "icon": "sales"
+      },
+      {
+        "id": "d",
+        "label": "Experimentar um pouco de tudo",
+        "icon": "variety"
+      }
+    ]
+  },
+  {
+    "id": "achievement",
+    "eyebrow": "Sua conquista",
+    "title": "Qual conquista deixaria você mais realizada?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Finalizar minha primeira bolsa",
+        "icon": "sprout"
+      },
+      {
+        "id": "b",
+        "label": "Criar peças com acabamento profissional",
+        "icon": "medal"
+      },
+      {
+        "id": "c",
+        "label": "Ter um momento criativo só meu",
+        "icon": "relax"
+      },
+      {
+        "id": "d",
+        "label": "Conseguir minhas primeiras vendas",
+        "icon": "income"
+      }
+    ]
+  },
+  {
+    "id": "investment",
+    "eyebrow": "Seu começo ideal",
+    "title": "Como você prefere começar seu aprendizado?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Com o essencial e um investimento menor",
+        "icon": "economy"
+      },
+      {
+        "id": "b",
+        "label": "Com a formação completa e os bônus",
+        "icon": "complete"
+      }
+    ]
+  }
 ];
 
 const focusByOption: Record<OptionId, string> = {
   a: "Renda Extra",
-  b: "Hobby e Terapia",
+  b: "Hobby e Bem-estar",
   c: "Bolsas Exclusivas",
   d: "Relaxamento e Vendas",
 };
@@ -221,7 +333,7 @@ const levelByOption: Record<OptionId, string> = {
   a: "Começando do zero",
   b: "Pontos básicos",
   c: "Nível intermediário",
-  d: "Entusiasta de bolsas",
+  d: "Iniciante no crochê",
 };
 
 const rhythmByOption: Record<OptionId, string> = {
@@ -247,14 +359,19 @@ const fearByOption: Record<OptionId, string> = {
 
 const startByOption: Record<"a" | "b", string> = {
   a: "Como você prefere começar sem gastar muito, seu plano prioriza materiais acessíveis e uma lista enxuta para praticar sem pesar no bolso.",
-  b: "Como você quer acelerar, seu plano já reúne o caminho completo e os bônus para adiantar a produção e as primeiras vendas.",
+  b: "Como você prefere a formação completa, vale conhecer os conteúdos e bônus antes de escolher.",
 };
 
 export function getResultProfile(answers: QuizAnswers) {
   const motivation = answers.motivation ?? "a";
   const investment = answers.investment === "b" ? "b" : "a";
 
+  const pick = (id: QuestionId) => quizQuestions.find(q => q.id === id)?.options.find(o => o.id === answers[id])?.label;
   return {
+    experience: pick("attempt"),
+    supplies: pick("supplies"),
+    purpose: pick("purpose"),
+    achievement: pick("achievement"),
     focus: focusByOption[motivation],
     intro: introByOption[motivation],
     level: levelByOption[answers.level ?? "a"],

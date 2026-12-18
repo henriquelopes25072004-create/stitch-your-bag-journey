@@ -53,8 +53,7 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
                 seu tempo livre.
               </h1>
               <p className="mx-auto mt-4 max-w-xl text-[0.95rem] leading-7 text-muted-foreground sm:text-base lg:mx-0">
-                Faça o teste rápido e veja como montar o seu plano — mesmo sem experiência ou muito
-                tempo livre.
+                Responda 10 perguntas rápidas e descubra seu plano para aprender crochê, mesmo começando do zero.
               </p>
 
               

@@ -51,7 +51,7 @@ describe("Etapa de prova social", () => {
     }
   });
 
-  it("mostra a prova social após a sexta resposta e só inicia a análise pelo botão", () => {
+  it("mostra a prova social após a décima resposta e só inicia a análise pelo botão", () => {
     const Component = Route.options.component;
     if (!Component) throw new Error("Tela inicial ausente");
     render(<Component />);
