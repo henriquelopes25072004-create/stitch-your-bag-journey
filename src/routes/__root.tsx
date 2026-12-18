@@ -78,12 +78,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Plano Personalizado | Bolsas de Crochê" },
+      { title: "Fio & Forma | Bolsas de Crochê" },
       {
         name: "description",
         content: "Seu plano personalizado para criar bolsas de crochê com acabamento profissional.",
       },
-      { property: "og:title", content: "Plano Personalizado | Bolsas de Crochê" },
+      { name: "author", content: "Fio & Forma" },
+      { property: "og:title", content: "Fio & Forma | Bolsas de Crochê" },
       {
         property: "og:description",
         content: "Seu plano personalizado para criar bolsas de crochê com acabamento profissional.",

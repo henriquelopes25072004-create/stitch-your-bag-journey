@@ -9,6 +9,7 @@ import image5 from "@/assets/croche-criadora-5.jpeg.asset.json";
 import image6 from "@/assets/croche-criadora-6.jpeg.asset.json";
 import image7 from "@/assets/croche-criadora-7.jpeg.asset.json";
 import image8 from "@/assets/croche-criadora-8.jpeg.asset.json";
+import { Brand } from "./Brand";
 
 const images = [image1, image2, image3, image4, image5, image6, image7, image8];
 
@@ -27,7 +28,13 @@ export function SocialProofScreen({ onContinue }: SocialProofScreenProps) {
   return (
     <main className="min-h-screen bg-secondary/60 px-4 py-6 sm:px-8 sm:py-8">
       <div className="mx-auto max-w-3xl text-center">
-        <h1 className="mx-auto mt-2 max-w-2xl font-serif text-[2rem] leading-[1.12] tracking-tight text-primary sm:mt-4 sm:text-5xl">
+        <div className="flex justify-center">
+          <Brand />
+        </div>
+        <h1
+          className="mx-auto mt-8 max-w-2xl font-serif text-[2rem] leading-[1.12] tracking-tight text-primary sm:mt-10 sm:text-5xl"
+          style={{ color: "#4A192C" }}
+        >
           Elas Começaram do Zero e Hoje Criam Bolsas Incríveis!
         </h1>
 

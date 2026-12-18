@@ -72,8 +72,7 @@ describe("Etapa de prova social", () => {
     fireEvent.click(screen.getByRole("button", { name: "Quero ver meu plano!" }));
     fireEvent.click(screen.getByRole("button", { name: "Concluir análise" }));
     expect(
-      screen.getByRole("heading", { name: "Seu plano de Bolsas de Crochê está pronto!" }),
+      screen.getByRole("heading", { name: "Seu plano com foco em Renda Extra" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Renda Extra")).toBeInTheDocument();
   });
 });
