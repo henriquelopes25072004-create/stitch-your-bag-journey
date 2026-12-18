@@ -181,3 +181,8 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* One-shot celebration on the training preview. */
+.quiz-confetti-piece { position:absolute; width:8px; height:12px; border-radius:2px; opacity:0; box-shadow:0 0 1px #06402a55; animation: quiz-confetti-burst 2.5s cubic-bezier(.15,.65,.4,1) both; }
+@keyframes quiz-confetti-burst { 0% { opacity:1; transform:translate(0,0) scale(.4); } 35% { opacity:1; transform:translate(var(--confetti-x),var(--confetti-y)) rotate(180deg); } 80% { opacity:.9; } 100% { opacity:0; transform:translate(var(--confetti-x),var(--confetti-fall)) rotate(var(--confetti-spin)); } }
+@media (prefers-reduced-motion: reduce) { .quiz-confetti { display:none; } }
