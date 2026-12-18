@@ -1,6 +1,5 @@
-import { ArrowRight, Check, Clock3, Heart, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { ArrowRight, Heart, Star } from "lucide-react";
 
-import { Brand } from "./Brand";
 
 const heroImage =
   "/__l5e/assets-v1/87c13cd4-14cd-4a7b-a3af-ee9b497388de/bolsa-croche-artesanal.webp";
@@ -42,18 +41,13 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-md">
-          <div className="flex justify-center ">
-            <Brand />
-          </div>
+          
 
-          <div className="mt-9 grid items-center gap-10 lg:mt-12 lg:gap-8">
+          <div className="grid items-center gap-10 lg:gap-8">
             <div className="text-center ">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/10 bg-background px-3.5 py-2 text-[0.65rem] font-extrabold tracking-[0.12em] text-primary shadow-xs sm:text-xs">
-                <Sparkles className="size-3.5 shrink-0" aria-hidden="true" />
-                <span>PEÇAS FEITAS À MÃO QUE VIRARAM RENDA EXTRA EM 2026</span>
-              </div>
+              
 
-              <h1 className="mt-6 font-serif uppercase text-[2rem] leading-[1.03] tracking-[-0.035em] text-primary sm:text-4xl">
+              <h1 className="text-[2rem] leading-[1.03] tracking-[-0.035em] text-primary sm:text-4xl font-heading font-bold uppercase">
                 Transforme um hobby relaxante em{" "}
                 <span className="rounded bg-primary px-1 text-primary-foreground">Bolsas de Crochê</span> lucrativas no
                 seu tempo livre.
@@ -63,27 +57,8 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
                 tempo livre.
               </p>
 
-              <button
-                type="button"
-                onClick={onStart}
-                className="group mt-7 hidden min-h-16 w-full animate-cta-pulse items-center justify-center gap-3 rounded-full bg-primary px-6 py-4 text-center text-base font-extrabold text-primary-foreground shadow-cta transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-cta/35 sm:text-lg  lg:max-w-xl"
-              >
-                Quero montar meu plano personalizado
-                <ArrowRight
-                  className="size-5 shrink-0 transition-transform group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </button>
-              <div className="mt-4 hidden flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-muted-foreground  ">
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock3 className="size-4 text-primary" aria-hidden="true" />
-                  Menos de 2 minutos
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="size-4 text-primary" aria-hidden="true" />
-                  Sem compromisso
-                </span>
-              </div>
+              
+              
             </div>
 
             <div className="relative mx-auto w-full max-w-[29rem] lg:mx-0 lg:max-w-none">
@@ -132,16 +107,7 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
                   aria-hidden="true"
                 />
               </button>
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-muted-foreground">
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock3 className="size-4 text-primary" aria-hidden="true" />
-                  Menos de 2 minutos
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="size-4 text-primary" aria-hidden="true" />
-                  Sem compromisso
-                </span>
-              </div>
+              
             </div>
           </div>
         </div>
@@ -157,7 +123,7 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
             </div>
             <h2
               id="social-title"
-              className="mt-3 font-serif text-3xl tracking-tight text-primary sm:text-4xl"
+              className="mt-3  text-3xl tracking-tight text-primary sm:text-4xl font-heading font-bold uppercase"
             >
               Quem já começou está amando
             </h2>
@@ -210,14 +176,11 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
                 aria-hidden="true"
               />
             </button>
-            <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-              <Check className="size-4 text-cta" aria-hidden="true" />
-              Seu resultado aparece na hora, sem cadastro.
-            </p>
+            
           </div>
         </div>
       </section>
-    <footer className="mx-auto max-w-md px-5 pb-8 text-center text-xs text-muted-foreground">Os resultados variam conforme a dedicação individual. © 2026 Fio &amp; Forma.</footer>
+    
     </main>
   );
 }

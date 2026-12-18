@@ -136,7 +136,7 @@ export function QuizScreen({
               <Sparkles className="size-4" aria-hidden="true" />
               {question.eyebrow}
             </p>
-            <h1 className="mx-auto mt-4 max-w-xl font-serif text-[2rem] leading-[1.12] tracking-[-0.025em] text-primary sm:text-[2.65rem]">
+            <h1 className="mx-auto mt-4 max-w-xl  text-[2rem] leading-[1.12] tracking-[-0.025em] text-primary sm:text-[2.65rem] font-heading font-bold uppercase">
               {question.title}
             </h1>
             <p className="mt-3 text-sm text-muted-foreground">

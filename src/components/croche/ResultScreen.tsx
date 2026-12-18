@@ -51,7 +51,7 @@ export function ResultScreen({ answers }: ResultScreenProps) {
               <BadgeCheck className="size-4" aria-hidden="true" />
               Seu Plano Personalizado Está Pronto!
             </div>
-            <h1 className="mt-6 font-serif text-[2.55rem] leading-[1.06] tracking-[-0.03em] text-primary sm:text-5xl lg:text-[3.5rem]">
+            <h1 className="mt-6  text-[2.55rem] leading-[1.06] tracking-[-0.03em] text-primary sm:text-5xl lg:text-[3.5rem] font-heading font-bold uppercase">
               Seu plano com foco em{" "}
               <span className="italic text-primary-light">{profile.focus}</span>
             </h1>
@@ -69,7 +69,7 @@ export function ResultScreen({ answers }: ResultScreenProps) {
               <Sparkles className="size-4" aria-hidden="true" />
               Escolha como quer começar
             </p>
-            <h2 id="plans-title" className="mt-4 font-serif text-4xl tracking-tight sm:text-5xl">
+            <h2 id="plans-title" className="mt-4  text-4xl tracking-tight sm:text-5xl font-heading font-bold uppercase">
               Sua próxima bolsa começa aqui
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-primary-foreground/70 sm:text-base">
@@ -169,7 +169,7 @@ export function ResultScreen({ answers }: ResultScreenProps) {
                 <ShieldCheck className="size-7" aria-hidden="true" />
               </span>
               <div>
-                <h2 className="font-serif text-2xl text-gold">Garantia incondicional de 7 dias</h2>
+                <h2 className="text-2xl text-gold font-heading font-bold uppercase">Garantia incondicional de 7 dias</h2>
                 <p className="mt-1.5 text-sm leading-6 text-primary-foreground/75">
                   Acesse com calma. Se não fizer sentido para você, basta solicitar o reembolso
                   dentro de 7 dias após a compra.

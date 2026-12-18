@@ -19,6 +19,7 @@
 
   --font-sans: var(--font-app-sans);
   --font-serif: var(--font-app-serif);
+  --font-heading: "Poppins", var(--font-app-sans);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);

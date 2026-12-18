@@ -32,7 +32,7 @@ export function SocialProofScreen({ onContinue }: SocialProofScreenProps) {
           <Brand />
         </div>
         <h1
-          className="mx-auto mt-8 max-w-2xl font-serif text-[2rem] leading-[1.12] tracking-tight text-primary sm:mt-10 sm:text-5xl"
+          className="mx-auto mt-8 max-w-2xl  text-[2rem] leading-[1.12] tracking-tight text-primary sm:mt-10 sm:text-5xl font-heading font-bold uppercase"
           style={{ color: "#4A192C" }}
         >
           Elas Começaram do Zero e Hoje Criam Bolsas Incríveis!

@@ -75,7 +75,7 @@ export function AnalysisScreen({ onComplete }: AnalysisScreenProps) {
           <h1
             key={messageIndex}
             aria-live="polite"
-            className="mx-auto mt-3 min-h-16 max-w-sm animate-screen-enter font-serif text-2xl leading-snug text-primary sm:text-3xl"
+            className="mx-auto mt-3 min-h-16 max-w-sm animate-screen-enter  text-2xl leading-snug text-primary sm:text-3xl font-heading font-bold uppercase"
           >
             {messages[messageIndex]}
           </h1>
