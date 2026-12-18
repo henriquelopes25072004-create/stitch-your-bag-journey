@@ -41,21 +41,21 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
           className="pointer-events-none absolute -right-28 -top-28 size-80 rounded-full bg-background/70 blur-3xl"
           aria-hidden="true"
         />
-        <div className="relative mx-auto max-w-6xl">
-          <div className="flex justify-center lg:justify-start">
+        <div className="relative mx-auto max-w-md">
+          <div className="flex justify-center ">
             <Brand />
           </div>
 
-          <div className="mt-9 grid items-center gap-10 lg:mt-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
-            <div className="text-center lg:text-left">
+          <div className="mt-9 grid items-center gap-10 lg:mt-12 lg:gap-8">
+            <div className="text-center ">
               <div className="inline-flex items-center gap-2 rounded-full border border-primary/10 bg-background px-3.5 py-2 text-[0.65rem] font-extrabold tracking-[0.12em] text-primary shadow-xs sm:text-xs">
                 <Sparkles className="size-3.5 shrink-0" aria-hidden="true" />
                 <span>PEÇAS FEITAS À MÃO QUE VIRARAM RENDA EXTRA EM 2026</span>
               </div>
 
-              <h1 className="mt-6 font-serif text-[2.55rem] leading-[1.03] tracking-[-0.035em] text-primary sm:text-5xl lg:text-[3.65rem]">
+              <h1 className="mt-6 font-serif uppercase text-[2rem] leading-[1.03] tracking-[-0.035em] text-primary sm:text-4xl">
                 Transforme um hobby relaxante em{" "}
-                <span className="italic text-primary-light">Bolsas de Crochê</span> lucrativas no
+                <span className="rounded bg-primary px-1 text-primary-foreground">Bolsas de Crochê</span> lucrativas no
                 seu tempo livre.
               </h1>
               <p className="mx-auto mt-4 max-w-xl text-[0.95rem] leading-7 text-muted-foreground sm:text-base lg:mx-0">
@@ -66,7 +66,7 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
               <button
                 type="button"
                 onClick={onStart}
-                className="group mt-7 hidden min-h-16 w-full animate-cta-pulse items-center justify-center gap-3 rounded-2xl bg-cta px-6 py-4 text-center text-base font-extrabold text-cta-foreground shadow-cta transition-all duration-300 hover:-translate-y-0.5 hover:bg-cta-hover focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-cta/35 sm:text-lg lg:inline-flex lg:max-w-xl"
+                className="group mt-7 hidden min-h-16 w-full animate-cta-pulse items-center justify-center gap-3 rounded-full bg-primary px-6 py-4 text-center text-base font-extrabold text-primary-foreground shadow-cta transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-cta/35 sm:text-lg  lg:max-w-xl"
               >
                 Quero montar meu plano personalizado
                 <ArrowRight
@@ -74,7 +74,7 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
                   aria-hidden="true"
                 />
               </button>
-              <div className="mt-4 hidden flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-muted-foreground lg:flex lg:justify-start">
+              <div className="mt-4 hidden flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-muted-foreground  ">
                 <span className="inline-flex items-center gap-1.5">
                   <Clock3 className="size-4 text-primary" aria-hidden="true" />
                   Menos de 2 minutos
@@ -120,11 +120,11 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
               </div>
             </div>
 
-            <div className="text-center lg:hidden">
+            <div className="text-center">
               <button
                 type="button"
                 onClick={onStart}
-                className="group inline-flex min-h-16 w-full animate-cta-pulse items-center justify-center gap-3 rounded-2xl bg-cta px-6 py-4 text-center text-base font-extrabold text-cta-foreground shadow-cta transition-all duration-300 hover:-translate-y-0.5 hover:bg-cta-hover focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-cta/35 sm:text-lg"
+                className="group inline-flex min-h-16 w-full animate-cta-pulse items-center justify-center gap-3 rounded-full bg-primary px-6 py-4 text-center text-base font-extrabold text-primary-foreground shadow-cta transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-cta/35 sm:text-lg"
               >
                 Quero montar meu plano personalizado
                 <ArrowRight
@@ -148,7 +148,7 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
       </section>
 
       <section className="px-5 py-14 sm:px-8 lg:px-12 lg:py-20" aria-labelledby="social-title">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-md">
           <div className="text-center">
             <div className="flex justify-center gap-1 text-gold" aria-label="Cinco estrelas">
               {Array.from({ length: 5 }).map((_, index) => (
@@ -166,11 +166,11 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-3 lg:mt-10 lg:gap-6">
+          <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4">
             {testimonials.map((testimonial) => (
               <article
                 key={testimonial.handle}
-                className="rounded-2xl border border-primary/10 bg-card p-5 shadow-soft transition-transform duration-300 hover:-translate-y-1 sm:p-6"
+                className="w-[85%] shrink-0 snap-start rounded-2xl border border-primary/10 bg-card p-5 shadow-soft transition-transform duration-300 hover:-translate-y-1 sm:p-6"
               >
                 <div className="flex items-center gap-3">
                   <div
@@ -202,7 +202,7 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
             <button
               type="button"
               onClick={onStart}
-              className="group inline-flex min-h-16 w-full items-center justify-center gap-3 rounded-2xl bg-cta px-6 py-4 text-base font-extrabold text-cta-foreground shadow-cta transition-all duration-300 hover:-translate-y-0.5 hover:bg-cta-hover focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-cta/35 sm:text-lg"
+              className="group inline-flex min-h-16 w-full items-center justify-center gap-3 rounded-full bg-primary px-6 py-4 text-base font-extrabold text-primary-foreground shadow-cta transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-cta/35 sm:text-lg"
             >
               Quero receber meu plano personalizado
               <ArrowRight
@@ -217,6 +217,7 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
           </div>
         </div>
       </section>
+    <footer className="mx-auto max-w-md px-5 pb-8 text-center text-xs text-muted-foreground">Os resultados variam conforme a dedicação individual. © 2026 Fio &amp; Forma.</footer>
     </main>
   );
 }

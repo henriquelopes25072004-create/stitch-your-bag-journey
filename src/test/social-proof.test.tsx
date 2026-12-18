@@ -70,6 +70,8 @@ describe("Etapa de prova social", () => {
     ).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Concluir análise" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Quero ver meu plano!" }));
+    expect(screen.getByRole("heading", { name: "Parabéns!" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "VER MEU PLANO PERSONALIZADO" }));
     fireEvent.click(screen.getByRole("button", { name: "Concluir análise" }));
     expect(
       screen.getByRole("heading", { name: "Seu plano com foco em Renda Extra" }),
