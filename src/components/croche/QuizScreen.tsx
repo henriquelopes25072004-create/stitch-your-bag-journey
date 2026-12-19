@@ -30,7 +30,6 @@ import {
 } from "lucide-react";
 
 import type { OptionId, QuestionId, QuizIcon, QuizQuestion } from "@/lib/quiz";
-import { Brand } from "./Brand";
 
 const icons: Record<QuizIcon, LucideIcon> = {
   sprout: Sprout,
@@ -122,9 +121,6 @@ export function QuizScreen({
             <ArrowLeft className="size-4" aria-hidden="true" />
             Voltar
           </button>
-          <div className="hidden sm:block">
-            <Brand />
-          </div>
           <p className="col-start-3 justify-self-end rounded-full bg-background px-3 py-1.5 text-xs font-bold text-primary shadow-xs">
             Passo {questionIndex + 1} de {totalQuestions}
           </p>
