@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Check, Gift, ChevronLeft, ChevronRight } from "lucide-react";
 import { getResultProfile, type QuizAnswers } from "@/lib/quiz";
 import p1 from "@/assets/croche-criadora-1.jpeg.asset.json";
@@ -14,14 +14,33 @@ const bonuses=[["Catálogo com 30 Modelos de Bolsas","Inspiração para suas pr�
 export function TrainingPreviewScreen({answers}:{answers:QuizAnswers}) {
  const profile=getResultProfile(answers);
  const [current,setCurrent]=useState(0);
- const [celebrate,setCelebrate]=useState(true);
  useEffect(() => {
-   const timer=window.setTimeout(()=>setCelebrate(false),3000);
-   return ()=>window.clearTimeout(timer);
+   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+   const layer = document.createElement("div");
+   layer.setAttribute("aria-hidden", "true");
+   Object.assign(layer.style, {position:"fixed", inset:"0", zIndex:"100", pointerEvents:"none", overflow:"hidden"});
+   document.body.appendChild(layer);
+   const animations: Animation[] = [];
+   const colors = ["#602C40","#BC7D91","#D9A441","#E8A9BB","#99536C"];
+   for (let i=0;i<120;i++) {
+     const piece=document.createElement("span");
+     const left=i%2===0;
+     const x=(left?1:-1)*(window.innerWidth*(0.15+Math.random()*0.65));
+     const y=window.innerHeight*(0.25+Math.random()*0.4);
+     Object.assign(piece.style,{position:"absolute",left:left?"5%":"95%",top:"35%",width:`${6+Math.random()*5}px`,height:`${8+Math.random()*7}px`,background:colors[i%colors.length],borderRadius:i%3===0?"50%":"2px",opacity:"0"});
+     layer.appendChild(piece);
+     animations.push(piece.animate([
+       {transform:"translate(0,0) rotate(0deg)",opacity:0},
+       {transform:"translate(0,0) rotate(0deg)",opacity:1,offset:0.03},
+       {transform:`translate(${x}px,-${y}px) rotate(220deg)`,opacity:1,offset:0.35},
+       {transform:`translate(${x*1.2}px,${window.innerHeight}px) rotate(900deg)`,opacity:0}
+     ],{duration:2800+Math.random()*900,delay:200+(i%3)*350+Math.random()*180,easing:"ease-out",fill:"both"}));
+   }
+   const timer=window.setTimeout(()=>layer.remove(),4900);
+   return ()=>{window.clearTimeout(timer);animations.forEach(a=>a.cancel());layer.remove();};
  },[]);
  const move=(n:number)=>setCurrent(i=>(i+n+photos.length)%photos.length);
  return <><main className="min-h-screen bg-background px-4 pt-5 pb-28"><div className="mx-auto max-w-md space-y-7">
- {celebrate && <div aria-hidden="true" className="quiz-confetti pointer-events-none fixed inset-0 z-30 overflow-hidden motion-reduce:hidden">{Array.from({length:64},(_,i)=>{const angle=(i%32)*Math.PI/31;const distance=100+(i*47)%260;return <span key={i} className="quiz-confetti-piece" style={{left:i<32?"12%":"88%",top:"28%",backgroundColor:["#602C40","#B48A4B","#BC7D91","#F8E7EB"][i%4], "--confetti-x":`${Math.cos(angle)*distance*(i<32?1:-1)}px`,"--confetti-y":`${-Math.sin(angle)*distance}px`,"--confetti-fall":`${180+(i*23)%250}px`,"--confetti-spin":`${360+(i*73)%720}deg`,animationDelay:`${(i%8)*35}ms`} as CSSProperties}/>;})}</div>}
  <div className="h-1 rounded-full bg-primary" aria-hidden="true"/>
  <header className="quiz-celebration rounded-xl border border-primary/20 p-6 text-center shadow-sm"><h1 className="text-5xl italic leading-tight tracking-tight text-primary font-heading font-normal">Parabéns!</h1><p className="mt-3 text-sm leading-relaxed">Seu plano está pronto!</p><p className="mt-2 font-bold text-primary">{profile.focus}</p><p className="mt-2 text-sm">Aprenda no seu ritmo e comece a criar suas próprias bolsas.</p></header>
  <section><h2 className="mb-4 text-center  text-2xl text-primary font-heading font-normal">Olha tudo que você terá acesso na formação Fio &amp; Forma</h2><ul className="space-y-2">{["Formação completa do zero à bolsa pronta","Videoaulas passo a passo","Modelos para dia a dia, festa e estilo tote","Estruturação e acabamento profissional","Lista de fornecedores, fios e materiais","Guia de vendas e precificação"].map(f=><li key={f} className="flex gap-2 rounded-lg bg-secondary p-3 text-sm"><Check className="size-5 shrink-0 text-cta"/>{f}</li>)}</ul></section>
