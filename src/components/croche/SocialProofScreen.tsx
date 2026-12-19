@@ -30,7 +30,7 @@ export function SocialProofScreen({ onContinue }: SocialProofScreenProps) {
         <h1
           className="mx-auto mt-8 max-w-2xl  text-[2rem] leading-[1.12] tracking-tight text-primary sm:mt-10 sm:text-5xl font-heading font-normal"
         >
-          Elas Começaram do Zero e Hoje{" "}<span className="box-decoration-clone rounded-md bg-primary-light px-2 text-white">Criam Bolsas Incríveis!</span>
+          Elas Começaram do Zero e Hoje{" "}<span className="box-decoration-clone rounded-sm px-1 text-white [background:linear-gradient(transparent_15%,var(--primary-light)_15%,var(--primary-light)_88%,transparent_88%)]">Criam Bolsas Incríveis!</span>
         </h1>
 
         <section
