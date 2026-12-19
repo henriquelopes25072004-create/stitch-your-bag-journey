@@ -9,7 +9,6 @@ import image5 from "@/assets/croche-criadora-5.jpeg.asset.json";
 import image6 from "@/assets/croche-criadora-6.jpeg.asset.json";
 import image7 from "@/assets/croche-criadora-7.jpeg.asset.json";
 import image8 from "@/assets/croche-criadora-8.jpeg.asset.json";
-import { Brand } from "./Brand";
 
 const images = [image1, image2, image3, image4, image5, image6, image7, image8];
 
@@ -28,13 +27,10 @@ export function SocialProofScreen({ onContinue }: SocialProofScreenProps) {
   return (
     <main className="quiz-editorial min-h-screen bg-background px-4 py-6 sm:px-8 sm:py-8">
       <div className="mx-auto max-w-3xl text-center">
-        <div className="flex justify-center">
-          <Brand />
-        </div>
         <h1
           className="mx-auto mt-8 max-w-2xl  text-[2rem] leading-[1.12] tracking-tight text-primary sm:mt-10 sm:text-5xl font-heading font-normal"
         >
-          Elas Começaram do Zero e Hoje Criam Bolsas Incríveis!
+          Elas Começaram do Zero e Hoje{" "}<span className="box-decoration-clone rounded-md bg-primary-light px-2 text-white">Criam Bolsas Incríveis!</span>
         </h1>
 
         <section
@@ -108,7 +104,7 @@ export function SocialProofScreen({ onContinue }: SocialProofScreenProps) {
         <button
           type="button"
           onClick={onContinue}
-          className="group mx-auto mt-5 inline-flex min-h-16 w-full max-w-lg items-center justify-center gap-3 rounded-full bg-cta px-6 py-4 text-lg font-extrabold text-cta-foreground shadow-cta transition-all hover:-translate-y-0.5 hover:bg-cta-hover focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-cta/35"
+          className="group mx-auto mt-5 inline-flex min-h-16 w-full max-w-lg items-center justify-center gap-3 rounded-full bg-primary px-6 py-4 text-lg font-extrabold text-primary-foreground shadow-soft transition-all hover:-translate-y-0.5 hover:bg-primary-light focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-primary/35"
         >
           Quero ver meu plano!
           <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
