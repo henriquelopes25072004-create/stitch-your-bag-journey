@@ -4,7 +4,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AnalysisScreen } from "@/components/croche/AnalysisScreen";
 import { LandingScreen } from "@/components/croche/LandingScreen";
 import { QuizScreen } from "@/components/croche/QuizScreen";
-import { ResultScreen } from "@/components/croche/ResultScreen";
 import { TrainingPreviewScreen } from "@/components/croche/TrainingPreviewScreen";
 import { SocialProofScreen } from "@/components/croche/SocialProofScreen";
 import {
@@ -37,7 +36,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-type Screen = "landing" | "quiz" | "social-proof" | "training-preview" | "analysis" | "result";
+type Screen = "landing" | "quiz" | "social-proof" | "training-preview" | "analysis";
 
 function Index() {
   const [screen, setScreen] = useState<Screen>("landing");
@@ -48,7 +47,7 @@ function Index() {
     window.scrollTo({ top: 0, behavior: "auto" });
   }, [screen, currentQuestion]);
 
-  const finishAnalysis = useCallback(() => setScreen("result"), []);
+  const finishAnalysis = useCallback(() => setScreen("training-preview"), []);
 
   function startQuiz() {
     setScreen("quiz");
@@ -89,10 +88,9 @@ function Index() {
           onBack={goBack}
         />
       )}
-      {screen === "social-proof" && <SocialProofScreen onContinue={() => setScreen("training-preview")} />}
-      {screen === "training-preview" && <TrainingPreviewScreen onContinue={() => setScreen("analysis")} />}
+      {screen === "social-proof" && <SocialProofScreen onContinue={() => setScreen("analysis")} />}
+      {screen === "training-preview" && <TrainingPreviewScreen answers={answers} />}
       {screen === "analysis" && <AnalysisScreen onComplete={finishAnalysis} />}
-      {screen === "result" && <ResultScreen answers={answers} />}
     </div>
   );
 }

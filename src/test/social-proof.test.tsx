@@ -51,7 +51,7 @@ describe("Etapa de prova social", () => {
     }
   });
 
-  it("mostra a prova social após a décima resposta e só inicia a análise pelo botão", () => {
+  it("mostra a prova social após a décima resposta e termina na oferta após a análise", () => {
     const Component = Route.options.component;
     if (!Component) throw new Error("Tela inicial ausente");
     render(<Component />);
@@ -70,11 +70,9 @@ describe("Etapa de prova social", () => {
     ).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Concluir análise" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Quero ver meu plano!" }));
-    expect(screen.getByRole("heading", { name: "Parabéns!" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "VER MEU PLANO PERSONALIZADO" }));
     fireEvent.click(screen.getByRole("button", { name: "Concluir análise" }));
-    expect(
-      screen.getByRole("heading", { name: "Seu plano com foco em Renda Extra" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Parabéns!" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "QUERO COMEÇAR AGORA" })).toHaveAttribute("href", "#oferta");
+    expect(screen.getByRole("link", { name: "QUERO COMPRAR A FORMAÇÃO" })).toBeInTheDocument();
   });
 });
