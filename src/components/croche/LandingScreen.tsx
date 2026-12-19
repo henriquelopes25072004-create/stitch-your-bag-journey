@@ -1,8 +1,5 @@
-import { ArrowRight, Heart } from "lucide-react";
-
-
-const heroImage =
-  "/__l5e/assets-v1/87c13cd4-14cd-4a7b-a3af-ee9b497388de/bolsa-croche-artesanal.webp";
+import { ArrowRight } from "lucide-react";
+import heroImage from "@/assets/criadora-bolsas-croche.png.asset.json";
 
 interface LandingScreenProps {
   onStart: () => void;
@@ -36,37 +33,16 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
               
             </div>
 
-            <div className="relative mx-auto w-full max-w-[29rem] lg:mx-0 lg:max-w-none">
-              <div
-                className="absolute -inset-3 rotate-2 rounded-[2.2rem] border border-primary/10 bg-background/45"
-                aria-hidden="true"
-              />
+            <div className="mx-auto w-full max-w-[29rem] lg:mx-0 lg:max-w-none">
               <div className="relative overflow-hidden rounded-2xl bg-background shadow-hero">
                 <img
-                  src={heroImage}
-                  alt="Bolsa de crochê artesanal vinho com alças estruturadas sobre uma mesa clara"
-                  width={1024}
-                  height={1536}
+                  src={heroImage.url}
+                  alt="Mulher sorrindo com uma bolsa de crochê lilás e outras bolsas artesanais sobre a mesa"
+                  width={1122}
+                  height={1402}
                   fetchPriority="high"
-                  className="aspect-[4/4.6] w-full object-cover object-[50%_57%] sm:aspect-[4/4.35] lg:aspect-[4/4.7]"
+                  className="block h-auto w-full"
                 />
-                <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-2xl border border-background/70 bg-background/90 p-3.5 text-left shadow-soft backdrop-blur-md sm:inset-x-5 sm:bottom-5">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
-                    <Heart className="size-5" aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-sm font-extrabold text-primary">
-                      Do primeiro ponto à sua bolsa
-                    </p>
-                    <p className="mt-0.5 text-xs text-muted-foreground">
-                      Um passo de cada vez, no seu ritmo.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="absolute -right-2 -top-4 flex size-20 rotate-6 flex-col items-center justify-center rounded-full border-4 border-secondary bg-primary text-center text-[0.62rem] font-bold uppercase tracking-wider text-primary-foreground shadow-soft sm:-right-4 sm:size-24 sm:text-xs">
-                <span>100%</span>
-                <span>online</span>
               </div>
             </div>
 
