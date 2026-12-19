@@ -11,7 +11,7 @@ interface LandingScreenProps {
 export function LandingScreen({ onStart }: LandingScreenProps) {
   return (
     <main className="min-h-screen overflow-hidden bg-background">
-      <section className="relative bg-secondary/70 px-5 pb-14 pt-6 sm:px-8 lg:px-12 lg:pb-20">
+      <section className="quiz-editorial relative bg-background px-5 pb-14 pt-6 sm:px-8 lg:px-12 lg:pb-20">
         <div
           className="pointer-events-none absolute -right-28 -top-28 size-80 rounded-full bg-background/70 blur-3xl"
           aria-hidden="true"
@@ -23,9 +23,9 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
             <div className="text-center ">
               
 
-              <h1 className="text-[2rem] leading-[1.03] tracking-[-0.035em] text-primary sm:text-4xl font-heading font-bold uppercase">
+              <h1 className="text-[2rem] leading-[1.03] tracking-[-0.035em] text-primary sm:text-4xl font-heading font-normal">
                 Transforme um hobby relaxante em{" "}
-                <span className="rounded bg-primary px-1 text-primary-foreground">Bolsas de Crochê</span> lucrativas no
+                <span className="italic text-primary-light">Bolsas de Crochê</span> lucrativas no
                 seu tempo livre.
               </h1>
               <p className="mx-auto mt-4 max-w-xl text-[0.95rem] leading-7 text-muted-foreground sm:text-base lg:mx-0">
@@ -41,7 +41,7 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
                 className="absolute -inset-3 rotate-2 rounded-[2.2rem] border border-primary/10 bg-background/45"
                 aria-hidden="true"
               />
-              <div className="relative overflow-hidden rounded-[2rem] bg-background shadow-hero">
+              <div className="relative overflow-hidden rounded-2xl bg-background shadow-hero">
                 <img
                   src={heroImage}
                   alt="Bolsa de crochê artesanal vinho com alças estruturadas sobre uma mesa clara"
@@ -74,7 +74,7 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
               <button
                 type="button"
                 onClick={onStart}
-                className="group inline-flex min-h-16 w-full animate-cta-pulse items-center justify-center gap-3 rounded-full bg-primary px-6 py-4 text-center text-base font-extrabold text-primary-foreground shadow-cta transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-cta/35 sm:text-lg"
+                className="group inline-flex min-h-16 w-full animate-cta-pulse items-center justify-center gap-3 rounded-full bg-cta px-6 py-4 text-center text-base font-extrabold text-cta-foreground shadow-cta transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-cta/35 sm:text-lg"
               >
                 Quero montar meu plano personalizado
                 <ArrowRight

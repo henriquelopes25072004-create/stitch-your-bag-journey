@@ -39,7 +39,7 @@ export function AnalysisScreen({ onComplete }: AnalysisScreenProps) {
   }, [onComplete]);
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-secondary/60 px-5 py-10">
+    <main className="flex min-h-screen items-center justify-center quiz-editorial bg-background px-5 py-10">
       <div className="w-full max-w-lg text-center">
         <div className="flex justify-center">
           <Brand />
@@ -56,7 +56,7 @@ export function AnalysisScreen({ onComplete }: AnalysisScreenProps) {
           <h1
             key={messageIndex}
             aria-live="polite"
-            className="mx-auto mt-3 min-h-16 max-w-sm animate-screen-enter  text-2xl leading-snug text-primary sm:text-3xl font-heading font-bold uppercase"
+            className="mx-auto mt-3 min-h-16 max-w-sm animate-screen-enter  text-2xl leading-snug text-primary sm:text-3xl font-heading font-normal"
           >
             {messages[messageIndex]}
           </h1>

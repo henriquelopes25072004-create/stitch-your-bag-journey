@@ -26,14 +26,13 @@ export function SocialProofScreen({ onContinue }: SocialProofScreenProps) {
   }
 
   return (
-    <main className="min-h-screen bg-secondary/60 px-4 py-6 sm:px-8 sm:py-8">
+    <main className="quiz-editorial min-h-screen bg-background px-4 py-6 sm:px-8 sm:py-8">
       <div className="mx-auto max-w-3xl text-center">
         <div className="flex justify-center">
           <Brand />
         </div>
         <h1
-          className="mx-auto mt-8 max-w-2xl  text-[2rem] leading-[1.12] tracking-tight text-primary sm:mt-10 sm:text-5xl font-heading font-bold uppercase"
-          style={{ color: "#4A192C" }}
+          className="mx-auto mt-8 max-w-2xl  text-[2rem] leading-[1.12] tracking-tight text-primary sm:mt-10 sm:text-5xl font-heading font-normal"
         >
           Elas Começaram do Zero e Hoje Criam Bolsas Incríveis!
         </h1>
@@ -109,7 +108,7 @@ export function SocialProofScreen({ onContinue }: SocialProofScreenProps) {
         <button
           type="button"
           onClick={onContinue}
-          className="group mx-auto mt-5 inline-flex min-h-16 w-full max-w-lg items-center justify-center gap-3 rounded-2xl bg-cta px-6 py-4 text-lg font-extrabold text-cta-foreground shadow-cta transition-all hover:-translate-y-0.5 hover:bg-cta-hover focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-cta/35"
+          className="group mx-auto mt-5 inline-flex min-h-16 w-full max-w-lg items-center justify-center gap-3 rounded-full bg-cta px-6 py-4 text-lg font-extrabold text-cta-foreground shadow-cta transition-all hover:-translate-y-0.5 hover:bg-cta-hover focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-cta/35"
         >
           Quero ver meu plano!
           <ArrowRight className="size-5 shrink-0" aria-hidden="true" />

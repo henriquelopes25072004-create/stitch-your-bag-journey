@@ -94,7 +94,7 @@ export function QuizScreen({
   }
 
   return (
-    <main className="min-h-screen bg-secondary/55 px-4 pb-10 pt-5 sm:px-6 sm:pt-7">
+    <main className="quiz-editorial min-h-screen bg-background px-4 pb-10 pt-5 sm:px-6 sm:pt-7">
       <div
         className="fixed inset-x-0 top-0 z-20 h-1 bg-primary/10"
         role="progressbar"
@@ -136,7 +136,7 @@ export function QuizScreen({
               <Sparkles className="size-4" aria-hidden="true" />
               {question.eyebrow}
             </p>
-            <h1 className="mx-auto mt-4 max-w-xl  text-[2rem] leading-[1.12] tracking-[-0.025em] text-primary sm:text-[2.65rem] font-heading font-bold uppercase">
+            <h1 className="mx-auto mt-4 max-w-xl  text-[2rem] leading-[1.12] tracking-[-0.025em] text-primary sm:text-[2.65rem] font-heading font-normal">
               {question.title}
             </h1>
             <p className="mt-3 text-sm text-muted-foreground">
