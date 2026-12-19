@@ -76,7 +76,7 @@ function Index() {
   const question = quizQuestions[currentQuestion];
 
   return (
-    <div key={screen} className="animate-screen-enter">
+    <div key={screen} className={screen === "training-preview" ? undefined : "animate-screen-enter"}>
       {screen === "landing" && <LandingScreen onStart={startQuiz} />}
       {screen === "quiz" && question && (
         <QuizScreen
