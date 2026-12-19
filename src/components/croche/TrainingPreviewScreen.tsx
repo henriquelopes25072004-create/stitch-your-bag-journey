@@ -15,29 +15,38 @@ export function TrainingPreviewScreen({answers}:{answers:QuizAnswers}) {
  const profile=getResultProfile(answers);
  const [current,setCurrent]=useState(0);
  useEffect(() => {
-   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-   const layer = document.createElement("div");
-   layer.setAttribute("aria-hidden", "true");
-   Object.assign(layer.style, {position:"fixed", inset:"0", zIndex:"100", pointerEvents:"none", overflow:"hidden"});
-   document.body.appendChild(layer);
-   const animations: Animation[] = [];
-   const colors = ["#602C40","#BC7D91","#D9A441","#E8A9BB","#99536C"];
-   for (let i=0;i<120;i++) {
-     const piece=document.createElement("span");
-     const left=i%2===0;
-     const x=(left?1:-1)*(window.innerWidth*(0.15+Math.random()*0.65));
-     const y=window.innerHeight*(0.25+Math.random()*0.4);
-     Object.assign(piece.style,{position:"absolute",left:left?"5%":"95%",top:"35%",width:`${6+Math.random()*5}px`,height:`${8+Math.random()*7}px`,background:colors[i%colors.length],borderRadius:i%3===0?"50%":"2px",opacity:"0"});
-     layer.appendChild(piece);
-     animations.push(piece.animate([
-       {transform:"translate(0,0) rotate(0deg)",opacity:0},
-       {transform:"translate(0,0) rotate(0deg)",opacity:1,offset:0.03},
-       {transform:`translate(${x}px,-${y}px) rotate(220deg)`,opacity:1,offset:0.35},
-       {transform:`translate(${x*1.2}px,${window.innerHeight}px) rotate(900deg)`,opacity:0}
-     ],{duration:2800+Math.random()*900,delay:200+(i%3)*350+Math.random()*180,easing:"ease-out",fill:"both"}));
+   const canvas=document.createElement("canvas");
+   canvas.setAttribute("aria-hidden","true");
+   Object.assign(canvas.style,{position:"fixed",top:"0",left:"0",width:"100vw",height:"100vh",pointerEvents:"none",zIndex:"2147483647"});
+   const ctx=canvas.getContext("2d");
+   if(!ctx) return;
+   document.body.appendChild(canvas);
+   const w=window.innerWidth,h=window.innerHeight;
+   const dpr=Math.min(window.devicePixelRatio||1,2);
+   canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);
+   const colors=["#602C40","#C44F79","#D9A441","#E8A9BB","#99536C","#F2C45B"];
+   const particles=Array.from({length:180},(_,i)=>{
+     const side=i%2===0?1:-1;
+     return {x:side===1?w*.06:w*.94,y:h*.48,vx:side*(90+Math.random()*w*.65),vy:-180-Math.random()*h*.85,spin:Math.random()*8-4,angle:Math.random()*6,size:7+Math.random()*7,color:colors[i%colors.length],delay:0.25+(i%3)*.65+Math.random()*.15};
+   });
+   let frame=0;
+   const started=performance.now();
+   function draw(now:number){
+     const t=(now-started)/1000;
+     ctx!.clearRect(0,0,w,h);
+     for(const p of particles){
+       const age=t-p.delay;
+       if(age<0||age>4) continue;
+       const x=p.x+p.vx*age/(1+age*.65);
+       const y=p.y+p.vy*age+230*age*age;
+       ctx!.save();ctx!.translate(x,y);ctx!.rotate(p.angle+p.spin*age);
+       ctx!.globalAlpha=Math.min(1,(4-age)*2);
+       ctx!.fillStyle=p.color;ctx!.fillRect(-p.size/2,-p.size/2,p.size,p.size*1.4);ctx!.restore();
+     }
+     if(t<6) frame=requestAnimationFrame(draw);else canvas.remove();
    }
-   const timer=window.setTimeout(()=>layer.remove(),4900);
-   return ()=>{window.clearTimeout(timer);animations.forEach(a=>a.cancel());layer.remove();};
+   frame=requestAnimationFrame(draw);
+   return ()=>{cancelAnimationFrame(frame);canvas.remove();};
  },[]);
  const move=(n:number)=>setCurrent(i=>(i+n+photos.length)%photos.length);
  return <><main className="min-h-screen bg-background px-4 pt-5 pb-28"><div className="mx-auto max-w-md space-y-7">
