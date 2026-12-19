@@ -1,32 +1,8 @@
-import { ArrowRight, Heart, Star } from "lucide-react";
+import { ArrowRight, Heart } from "lucide-react";
 
 
 const heroImage =
   "/__l5e/assets-v1/87c13cd4-14cd-4a7b-a3af-ee9b497388de/bolsa-croche-artesanal.webp";
-
-const testimonials = [
-  {
-    initials: "ML",
-    name: "Mariana Lopes",
-    handle: "@maricria_",
-    quote:
-      "Eu não sabia nem segurar o fio direito. Segui as aulas no meu tempo e consegui finalizar minha primeira bolsa sem travar nos pontos.",
-  },
-  {
-    initials: "CS",
-    name: "Cléia Santos",
-    handle: "@cleiafazcroche",
-    quote:
-      "Virou o meu momento de paz depois do trabalho. Meia horinha por dia e eu esqueço do mundo enquanto vejo a bolsa ganhando forma.",
-  },
-  {
-    initials: "RA",
-    name: "Renata Alves",
-    handle: "@renataentrelinhas",
-    quote:
-      "Postei minha primeira peça para as amigas e logo apareceram encomendas. O guia de vendas me ajudou a ter segurança para cobrar.",
-  },
-];
 
 interface LandingScreenProps {
   onStart: () => void;
@@ -112,74 +88,6 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
         </div>
       </section>
 
-      <section className="px-5 py-14 sm:px-8 lg:px-12 lg:py-20" aria-labelledby="social-title">
-        <div className="mx-auto max-w-md">
-          <div className="text-center">
-            <div className="flex justify-center gap-1 text-gold" aria-label="Cinco estrelas">
-              {Array.from({ length: 5 }).map((_, index) => (
-                <Star key={index} className="size-4 fill-current" aria-hidden="true" />
-              ))}
-            </div>
-            <h2
-              id="social-title"
-              className="mt-3  text-3xl tracking-tight text-primary sm:text-4xl font-heading font-bold uppercase"
-            >
-              Quem já começou está amando
-            </h2>
-            <p className="mt-3 text-sm leading-6 text-muted-foreground sm:text-base">
-              Histórias de quem transformou fio e tempo livre em algo especial.
-            </p>
-          </div>
-
-          <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4">
-            {testimonials.map((testimonial) => (
-              <article
-                key={testimonial.handle}
-                className="w-[85%] shrink-0 snap-start rounded-2xl border border-primary/10 bg-card p-5 shadow-soft transition-transform duration-300 hover:-translate-y-1 sm:p-6"
-              >
-                <div className="flex items-center gap-3">
-                  <div
-                    className="flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-background bg-secondary font-serif text-lg text-primary shadow-xs"
-                    aria-hidden="true"
-                  >
-                    {testimonial.initials}
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="truncate text-sm font-extrabold text-primary">
-                      {testimonial.name}
-                    </h3>
-                    <p className="truncate text-xs text-muted-foreground">{testimonial.handle}</p>
-                  </div>
-                  <div className="ml-auto flex gap-0.5 text-gold" aria-hidden="true">
-                    {Array.from({ length: 5 }).map((_, index) => (
-                      <Star key={index} className="size-3 fill-current" />
-                    ))}
-                  </div>
-                </div>
-                <p className="mt-4 text-sm leading-6 text-muted-foreground">
-                  “{testimonial.quote}”
-                </p>
-              </article>
-            ))}
-          </div>
-
-          <div className="mx-auto mt-10 max-w-xl text-center">
-            <button
-              type="button"
-              onClick={onStart}
-              className="group inline-flex min-h-16 w-full items-center justify-center gap-3 rounded-full bg-primary px-6 py-4 text-base font-extrabold text-primary-foreground shadow-cta transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-cta/35 sm:text-lg"
-            >
-              Quero receber meu plano personalizado
-              <ArrowRight
-                className="size-5 shrink-0 transition-transform group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </button>
-            
-          </div>
-        </div>
-      </section>
-    
     </main>
   );
 }

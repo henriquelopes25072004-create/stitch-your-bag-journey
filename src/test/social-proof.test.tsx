@@ -55,6 +55,8 @@ describe("Etapa de prova social", () => {
     const Component = Route.options.component;
     if (!Component) throw new Error("Tela inicial ausente");
     render(<Component />);
+    expect(screen.queryByRole("heading", { name: "Quem já começou está amando" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Quero receber meu plano personalizado" })).not.toBeInTheDocument();
     fireEvent.click(
       screen.getAllByRole("button", {
         name: "Quero montar meu plano personalizado",
