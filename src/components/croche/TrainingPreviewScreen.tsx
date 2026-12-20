@@ -61,8 +61,28 @@ export function TrainingPreviewScreen({answers}:{answers:QuizAnswers}) {
  onTouchEnd={event=>{const touch=event.changedTouches[0];if(touchStart&&touch){const dx=touch.clientX-touchStart.x;const dy=touch.clientY-touchStart.y;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1);}setTouchStart(null);}}
  onTouchCancel={()=>setTouchStart(null)}><img src={photos[current]!.url} alt={`Inspiração de bolsa ${current+1} de ${photos.length}`} loading="lazy" decoding="async" className="block h-full w-full rounded-xl object-cover object-center"/><button type="button" aria-label="Modelo anterior" onClick={()=>move(-1)} className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-card p-2 shadow-sm"><ChevronLeft/></button><button type="button" aria-label="Próximo modelo" onClick={()=>move(1)} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-card p-2 shadow-sm"><ChevronRight/></button></div><div className="mx-auto flex max-w-[280px] justify-center">{photos.map((p,i)=><button key={p.asset_id} type="button" aria-label={`Ver modelo ${i+1}`} aria-current={i===current?"true":undefined} onClick={()=>setCurrent(i)} className="flex h-8 min-w-0 flex-1 items-center justify-center"><span className={`h-2 rounded-full ${i===current?"w-5 bg-primary":"w-2 bg-primary/20"}`}/></button>)}</div></section>
  <section className="space-y-4"><h2 className="text-center text-2xl leading-tight text-primary font-heading font-normal"><Gift className="mr-2 inline-block size-5 align-middle" aria-hidden="true"/>4 bônus exclusivos na<br/><em className="text-primary-light">formação completa</em></h2>{bonuses.map(([title,desc],i)=><article key={title} className="rounded-xl border-2 border-primary bg-card p-4 shadow-soft"><span className="text-xs font-bold text-primary-light">BÔNUS {i+1}</span><h3 className="font-bold text-primary">{title}</h3><p className="text-sm text-muted-foreground">{desc}</p></article>)}</section>
- <div className="space-y-3"><section id="oferta" className="quiz-offer scroll-mt-4 overflow-hidden rounded-xl border border-primary p-3 text-center shadow-hero"><p className="bg-primary p-3 text-xs font-bold text-primary-foreground">PAGAMENTO ÚNICO • SEM MENSALIDADES</p><div className="rounded-lg bg-card p-5"><p className="font-serif text-xl text-primary">Formação Completa + 4 Bônus</p><p className="font-serif text-4xl text-primary">R$ 37,90</p><a href="#checkout-completo" className="mt-4 flex min-h-14 items-center justify-center rounded-full bg-cta px-4 font-bold text-cta-foreground">QUERO COMPRAR A FORMAÇÃO</a></div></section>
- <img src="/seguranca-oferta.webp" alt="Compra segura e formas de pagamento: cartões, boleto e Pix" width={700} height={100} className="mx-auto block h-auto w-full max-w-[380px] object-contain" loading="lazy" decoding="async"/></div>
+ <div className="space-y-3">
+   <section id="oferta" className="quiz-offer scroll-mt-4 overflow-hidden rounded-xl border border-primary p-3 text-center shadow-hero">
+     <p className="bg-primary p-3 text-xs font-bold text-primary-foreground max-[365px]:px-1">PAGAMENTO ÚNICO • SEM MENSALIDADES</p>
+     <div className="rounded-lg bg-card p-5 max-[365px]:py-3">
+       <img
+         src="/formacao-bolsas-croche.webp"
+         alt="Área de membros de Bolsas de Crochê no computador, tablet e celular"
+         width={1254}
+         height={1254}
+         className="mx-auto mb-4 block h-auto w-full rounded-lg"
+         loading="lazy"
+         decoding="async"
+       />
+       <p className="font-serif text-xl text-primary max-[365px]:text-base">Formação Completa + 4 Bônus</p>
+       <p className="font-serif text-4xl text-primary">R$ 37,90</p>
+       <a href="#checkout-completo" className="mt-4 flex min-h-14 items-center justify-center rounded-full bg-cta px-4 font-bold text-cta-foreground">
+         QUERO COMPRAR A FORMAÇÃO
+       </a>
+     </div>
+   </section>
+   <img src="/seguranca-oferta.webp" alt="Compra segura e formas de pagamento: cartões, boleto e Pix" width={700} height={100} className="mx-auto block h-auto w-full max-w-[380px] object-contain" loading="lazy" decoding="async"/>
+ </div>
  <section className="flex items-center gap-3 rounded-xl border border-gold/40 bg-card p-4"><img src="/garantia-7-dias.webp" alt="Selo de garantia de 7 dias" width={2046} height={2048} className="block h-auto w-24 shrink-0 object-contain sm:w-28" loading="lazy" decoding="async"/><div><h2 className="text-xl text-primary font-heading font-normal">7 dias de garantia</h2><p className="text-sm">Solicite reembolso em até 7 dias após a compra.</p></div></section>
  <section><h2 className="text-center  text-2xl text-primary font-heading font-normal">Dúvidas frequentes</h2>{[["Preciso ter experiência?","Não, a formação começa do zero."],["As aulas são em vídeo?","Sim, com orientações passo a passo."],["Posso estudar no meu ritmo?","Sim, adapte a prática à sua rotina."],["Existe garantia?","Sim, 7 dias após a compra."]].map(([q,a])=><details key={q} className="mb-2 rounded-lg border border-primary/10 bg-card px-3 py-3"><summary className="cursor-pointer font-bold text-sm">{q}</summary><p className="mt-2 text-sm">{a}</p></details>)}</section>
  <footer className="text-center text-xs text-muted-foreground">Os resultados variam conforme a dedicação individual. © 2026 Fio &amp; Forma.</footer></div>

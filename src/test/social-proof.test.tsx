@@ -75,6 +75,8 @@ describe("Etapa de prova social", () => {
     fireEvent.click(screen.getByRole("button", { name: "Concluir análise" }));
     expect(screen.getByRole("heading", { name: "Parabéns!" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "QUERO COMEÇAR AGORA" })).toHaveAttribute("href", "#oferta");
+    const preview = screen.getByRole("img", { name: /Área de membros de Bolsas de Crochê/ });
+    expect(preview.nextElementSibling).toBe(screen.getByText("Formação Completa + 4 Bônus"));
     expect(screen.getByRole("link", { name: "QUERO COMPRAR A FORMAÇÃO" })).toBeInTheDocument();
   });
 });
