@@ -12,7 +12,13 @@ import p8 from "@/assets/bolsa-resultado-08.png.asset.json";
 import p9 from "@/assets/bolsa-resultado-09.png.asset.json";
 import p10 from "@/assets/bolsa-resultado-10.png.asset.json";
 const photos=[p1,p2,p3,p4,p5,p6,p7,p8,p9,p10];
-const bonuses=[["Catálogo com 30 Modelos de Bolsas","Inspiração para suas próximas peças."],["Guia de Materiais para Iniciantes","Conheça os fios, agulhas e acessórios."],["Calculadora de Precificação","Calcule custos e valorize seu trabalho."],["Guia para Divulgar suas Criações","Aprenda a apresentar e divulgar suas bolsas."]];
+const bonuses = [
+  { title: "Catálogo com 30 Modelos de Bolsas", description: "Inspiração para suas próximas peças.", cover: "/bonus/catalogo.webp" },
+  { title: "Guia de Materiais para Iniciantes", description: "Conheça os fios, agulhas e acessórios.", cover: "/bonus/materiais.webp" },
+  { title: "Calculadora de Precificação", description: "Calcule custos e valorize seu trabalho.", cover: "/bonus/precificacao.webp" },
+  { title: "Guia para Divulgar suas Criações", description: "Aprenda a apresentar e divulgar suas bolsas.", cover: "/bonus/divulgacao.webp" },
+];
+
 export function TrainingPreviewScreen({answers}:{answers:QuizAnswers}) {
  const profile=getResultProfile(answers);
  const [current,setCurrent]=useState(0);
@@ -60,7 +66,32 @@ export function TrainingPreviewScreen({answers}:{answers:QuizAnswers}) {
  onTouchStart={event=>{const touch=event.touches[0];setTouchStart(touch?{x:touch.clientX,y:touch.clientY}:null);}}
  onTouchEnd={event=>{const touch=event.changedTouches[0];if(touchStart&&touch){const dx=touch.clientX-touchStart.x;const dy=touch.clientY-touchStart.y;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1);}setTouchStart(null);}}
  onTouchCancel={()=>setTouchStart(null)}><img src={photos[current]!.url} alt={`Inspiração de bolsa ${current+1} de ${photos.length}`} loading="lazy" decoding="async" className="block h-full w-full rounded-xl object-cover object-center"/><button type="button" aria-label="Modelo anterior" onClick={()=>move(-1)} className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-card p-2 shadow-sm"><ChevronLeft/></button><button type="button" aria-label="Próximo modelo" onClick={()=>move(1)} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-card p-2 shadow-sm"><ChevronRight/></button></div><div className="mx-auto flex max-w-[280px] justify-center">{photos.map((p,i)=><button key={p.asset_id} type="button" aria-label={`Ver modelo ${i+1}`} aria-current={i===current?"true":undefined} onClick={()=>setCurrent(i)} className="flex h-8 min-w-0 flex-1 items-center justify-center"><span className={`h-2 rounded-full ${i===current?"w-5 bg-primary":"w-2 bg-primary/20"}`}/></button>)}</div></section>
- <section className="space-y-4"><h2 className="text-center text-2xl leading-tight text-primary font-heading font-normal"><Gift className="mr-2 inline-block size-5 align-middle" aria-hidden="true"/>4 bônus exclusivos na<br/><em className="text-primary-light">formação completa</em></h2>{bonuses.map(([title,desc],i)=><article key={title} className="rounded-xl border-2 border-primary bg-card p-4 shadow-soft"><span className="text-xs font-bold text-primary-light">BÔNUS {i+1}</span><h3 className="font-bold text-primary">{title}</h3><p className="text-sm text-muted-foreground">{desc}</p></article>)}</section>
+ <section aria-labelledby="bonus-title" className="space-y-4">
+   <h2 id="bonus-title" className="text-center text-2xl leading-tight text-primary font-heading font-normal">
+     <Gift className="mr-2 inline-block size-5 align-middle" aria-hidden="true" />
+     4 bônus exclusivos na<br /><em className="text-primary-light">formação completa</em>
+   </h2>
+   <div className="grid auto-rows-fr gap-4">
+     {bonuses.map(({ title, description, cover }, i) => (
+       <article key={title} className="grid grid-cols-[clamp(4.75rem,24vw,7rem)_1fr] items-center gap-3 rounded-xl border-2 border-primary bg-card p-3 shadow-soft sm:gap-5 sm:p-4">
+         <img
+           src={cover}
+           alt=""
+           width={360}
+           height={504}
+           loading="lazy"
+           decoding="async"
+           className="block h-auto w-full object-contain drop-shadow-md"
+         />
+         <div className="min-w-0 space-y-1">
+           <span className="block text-xs font-bold tracking-wider text-primary-light">BÔNUS {i + 1}</span>
+           <h3 className="max-w-[12.5em] text-balance font-bold leading-tight text-primary max-[365px]:text-[15px] min-[420px]:text-lg">{title}</h3>
+           <p className="max-w-[16em] text-balance text-sm leading-snug text-muted-foreground">{description}</p>
+         </div>
+       </article>
+     ))}
+   </div>
+ </section>
  <div className="space-y-3">
    <section id="oferta" className="quiz-offer scroll-mt-4 overflow-hidden rounded-xl border border-primary p-3 text-center shadow-hero">
      <p className="bg-primary p-3 text-xs font-bold text-primary-foreground max-[365px]:px-1">PAGAMENTO ÚNICO • SEM MENSALIDADES</p>

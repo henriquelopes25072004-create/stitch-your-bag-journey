@@ -75,6 +75,16 @@ describe("Etapa de prova social", () => {
     fireEvent.click(screen.getByRole("button", { name: "Concluir análise" }));
     expect(screen.getByRole("heading", { name: "Parabéns!" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "QUERO COMEÇAR AGORA" })).toHaveAttribute("href", "#oferta");
+    const books = [
+      ["Catálogo com 30 Modelos de Bolsas", "catalogo"],
+      ["Guia de Materiais para Iniciantes", "materiais"],
+      ["Calculadora de Precificação", "precificacao"],
+      ["Guia para Divulgar suas Criações", "divulgacao"],
+    ] as const;
+    for (const [name, cover] of books) {
+      const card = screen.getByRole("heading", { name }).closest("article");
+      expect(card?.querySelector("img")).toHaveAttribute("src", `/bonus/${cover}.webp`);
+    }
     const preview = screen.getByRole("img", { name: /Área de membros de Bolsas de Crochê/ });
     expect(preview.nextElementSibling).toBe(screen.getByText("Formação Completa + 4 Bônus"));
     expect(screen.getByRole("link", { name: "QUERO COMPRAR A FORMAÇÃO" })).toBeInTheDocument();
