@@ -14,8 +14,27 @@ import {
   type QuizAnswers,
 } from "@/lib/quiz";
 
+const metaPixelId = "1018255581167680";
+
+// Load once per document, independently of the quiz's screen transitions.
+const metaPixelScript = `
+  !function(f,b,e,v,n,t,s){
+    if(f.fbq)return;
+    n=f.fbq=function(){
+      n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)
+    };
+    if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+    t=b.createElement(e);t.async=!0;t.src=v;
+    s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s);
+    n('init', '${metaPixelId}');
+    n('track', 'PageView');
+  }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+`;
+
 export const Route = createFileRoute("/")({
   head: () => ({
+    scripts: [{ id: "meta-pixel", children: metaPixelScript }],
     meta: [
       { title: "Fio & Forma | Plano Personalizado de Bolsas de Crochê" },
       {
@@ -76,7 +95,19 @@ function Index() {
   const question = quizQuestions[currentQuestion];
 
   return (
-    <div key={screen} className={screen === "training-preview" ? undefined : "animate-screen-enter"}>
+    <div
+      key={screen}
+      className={screen === "training-preview" ? undefined : "animate-screen-enter"}
+    >
+      <noscript>
+        <img
+          alt=""
+          width="1"
+          height="1"
+          style={{ display: "none" }}
+          src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`}
+        />
+      </noscript>
       {screen === "landing" && <LandingScreen onStart={startQuiz} />}
       {screen === "quiz" && question && (
         <QuizScreen
