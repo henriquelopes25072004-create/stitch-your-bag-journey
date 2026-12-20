@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import heroImage from "@/assets/criadora-bolsas-croche.png.asset.json";
+import heroImage from "@/assets/quiz/criadora-bolsas-croche.webp";
 
 interface LandingScreenProps {
   onStart: () => void;
@@ -36,7 +36,7 @@ export function LandingScreen({ onStart }: LandingScreenProps) {
             <div className="mx-auto w-full max-w-[29rem] lg:mx-0 lg:max-w-none">
               <div className="relative overflow-hidden rounded-2xl bg-background shadow-hero">
                 <img
-                  src={heroImage.url}
+                  src={heroImage}
                   alt="Mulher sorrindo com uma bolsa de crochê lilás e outras bolsas artesanais sobre a mesa"
                   width={1122}
                   height={1402}

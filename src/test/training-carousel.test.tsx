@@ -19,7 +19,7 @@ describe("Carrossel de bolsas da etapa Parabéns", () => {
     render(<TrainingPreviewScreen answers={{}} />);
     for (let number = 1; number <= 10; number++) {
       expect(currentPhoto(number).getAttribute("src")).toContain(
-        `bolsa-resultado-${String(number).padStart(2, "0")}.png`,
+        `bolsa-resultado-${String(number).padStart(2, "0")}.webp`,
       );
       expect(screen.getByRole("button", { name: `Ver modelo ${number}` })).toHaveAttribute("aria-current", "true");
       fireEvent.click(screen.getByRole("button", { name: "Próximo modelo" }));

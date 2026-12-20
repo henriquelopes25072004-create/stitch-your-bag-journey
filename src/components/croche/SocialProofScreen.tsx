@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
-import image1 from "@/assets/croche-criadora-1.jpeg.asset.json";
-import image2 from "@/assets/croche-criadora-2.jpeg.asset.json";
-import image3 from "@/assets/croche-criadora-3.jpeg.asset.json";
-import image4 from "@/assets/croche-criadora-4.jpeg.asset.json";
-import image5 from "@/assets/croche-criadora-5.jpeg.asset.json";
-import image6 from "@/assets/croche-criadora-6.jpeg.asset.json";
-import image7 from "@/assets/croche-criadora-7.jpeg.asset.json";
-import image8 from "@/assets/croche-criadora-8.jpeg.asset.json";
+import image1 from "@/assets/quiz/croche-criadora-1.webp";
+import image2 from "@/assets/quiz/croche-criadora-2.webp";
+import image3 from "@/assets/quiz/croche-criadora-3.webp";
+import image4 from "@/assets/quiz/croche-criadora-4.webp";
+import image5 from "@/assets/quiz/croche-criadora-5.webp";
+import image6 from "@/assets/quiz/croche-criadora-6.webp";
+import image7 from "@/assets/quiz/croche-criadora-7.webp";
+import image8 from "@/assets/quiz/croche-criadora-8.webp";
 
 const images = [image1, image2, image3, image4, image5, image6, image7, image8];
 
@@ -52,8 +52,8 @@ export function SocialProofScreen({ onContinue }: SocialProofScreenProps) {
           >
             {images.map((image, index) => (
               <img
-                key={image.asset_id}
-                src={image.url}
+                key={image}
+                src={image}
                 alt={`Criadora com sua bolsa de crochê — foto ${index + 1} de 8`}
                 width={864}
                 height={1152}
@@ -84,7 +84,7 @@ export function SocialProofScreen({ onContinue }: SocialProofScreenProps) {
         <div className="mt-4 flex justify-center" role="group" aria-label="Escolher foto">
           {images.map((image, index) => (
             <button
-              key={image.asset_id}
+              key={image}
               type="button"
               aria-label={`Ver foto ${index + 1}`}
               aria-current={index === current ? "true" : undefined}

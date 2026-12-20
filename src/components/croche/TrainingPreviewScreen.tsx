@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Check, Gift, ChevronLeft, ChevronRight } from "lucide-react";
 import { getResultProfile, type QuizAnswers } from "@/lib/quiz";
-import p1 from "@/assets/bolsa-resultado-01.png.asset.json";
-import p2 from "@/assets/bolsa-resultado-02.png.asset.json";
-import p3 from "@/assets/bolsa-resultado-03.png.asset.json";
-import p4 from "@/assets/bolsa-resultado-04.png.asset.json";
-import p5 from "@/assets/bolsa-resultado-05.png.asset.json";
-import p6 from "@/assets/bolsa-resultado-06.png.asset.json";
-import p7 from "@/assets/bolsa-resultado-07.png.asset.json";
-import p8 from "@/assets/bolsa-resultado-08.png.asset.json";
-import p9 from "@/assets/bolsa-resultado-09.png.asset.json";
-import p10 from "@/assets/bolsa-resultado-10.png.asset.json";
+import p1 from "@/assets/quiz/bolsa-resultado-01.webp";
+import p2 from "@/assets/quiz/bolsa-resultado-02.webp";
+import p3 from "@/assets/quiz/bolsa-resultado-03.webp";
+import p4 from "@/assets/quiz/bolsa-resultado-04.webp";
+import p5 from "@/assets/quiz/bolsa-resultado-05.webp";
+import p6 from "@/assets/quiz/bolsa-resultado-06.webp";
+import p7 from "@/assets/quiz/bolsa-resultado-07.webp";
+import p8 from "@/assets/quiz/bolsa-resultado-08.webp";
+import p9 from "@/assets/quiz/bolsa-resultado-09.webp";
+import p10 from "@/assets/quiz/bolsa-resultado-10.webp";
 const photos=[p1,p2,p3,p4,p5,p6,p7,p8,p9,p10];
 const bonuses = [
   { title: "Catálogo com 30 Modelos de Bolsas", description: "Inspiração para suas próximas peças.", cover: "/bonus/catalogo.webp" },
@@ -65,7 +65,7 @@ export function TrainingPreviewScreen({answers}:{answers:QuizAnswers}) {
  <section className="space-y-3 text-center"><h2 className="text-2xl text-primary font-heading font-normal">Inspire-se com lindas bolsas de crochê</h2><div className="relative mx-auto aspect-[4/5] w-full max-w-[280px] overflow-hidden rounded-xl bg-secondary/40" style={{touchAction:"pan-y"}}
  onTouchStart={event=>{const touch=event.touches[0];setTouchStart(touch?{x:touch.clientX,y:touch.clientY}:null);}}
  onTouchEnd={event=>{const touch=event.changedTouches[0];if(touchStart&&touch){const dx=touch.clientX-touchStart.x;const dy=touch.clientY-touchStart.y;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1);}setTouchStart(null);}}
- onTouchCancel={()=>setTouchStart(null)}><img src={photos[current]!.url} alt={`Inspiração de bolsa ${current+1} de ${photos.length}`} loading="lazy" decoding="async" className="block h-full w-full rounded-xl object-cover object-center"/><button type="button" aria-label="Modelo anterior" onClick={()=>move(-1)} className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-card p-2 shadow-sm"><ChevronLeft/></button><button type="button" aria-label="Próximo modelo" onClick={()=>move(1)} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-card p-2 shadow-sm"><ChevronRight/></button></div><div className="mx-auto flex max-w-[280px] justify-center">{photos.map((p,i)=><button key={p.asset_id} type="button" aria-label={`Ver modelo ${i+1}`} aria-current={i===current?"true":undefined} onClick={()=>setCurrent(i)} className="flex h-8 min-w-0 flex-1 items-center justify-center"><span className={`h-2 rounded-full ${i===current?"w-5 bg-primary":"w-2 bg-primary/20"}`}/></button>)}</div></section>
+ onTouchCancel={()=>setTouchStart(null)}><img src={photos[current]} alt={`Inspiração de bolsa ${current+1} de ${photos.length}`} loading="lazy" decoding="async" className="block h-full w-full rounded-xl object-cover object-center"/><button type="button" aria-label="Modelo anterior" onClick={()=>move(-1)} className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-card p-2 shadow-sm"><ChevronLeft/></button><button type="button" aria-label="Próximo modelo" onClick={()=>move(1)} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-card p-2 shadow-sm"><ChevronRight/></button></div><div className="mx-auto flex max-w-[280px] justify-center">{photos.map((p,i)=><button key={p} type="button" aria-label={`Ver modelo ${i+1}`} aria-current={i===current?"true":undefined} onClick={()=>setCurrent(i)} className="flex h-8 min-w-0 flex-1 items-center justify-center"><span className={`h-2 rounded-full ${i===current?"w-5 bg-primary":"w-2 bg-primary/20"}`}/></button>)}</div></section>
  <section aria-labelledby="bonus-title" className="space-y-4">
    <h2 id="bonus-title" className="text-center text-2xl leading-tight text-primary font-heading font-normal">
      <Gift className="mr-2 inline-block size-5 align-middle" aria-hidden="true" />

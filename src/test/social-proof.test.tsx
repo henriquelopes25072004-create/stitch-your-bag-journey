@@ -45,6 +45,9 @@ describe("Etapa de prova social", () => {
       const indicator = screen.getByRole("button", { name: `Ver foto ${index}` });
       fireEvent.click(indicator);
       expect(indicator).toHaveAttribute("aria-current", "true");
+      expect(screen.getByRole("img").getAttribute("src")).toContain(
+        `croche-criadora-${index}.webp`,
+      );
       expect(screen.getByRole("img")).toHaveAccessibleName(
         `Criadora com sua bolsa de crochê — foto ${index} de 8`,
       );
@@ -55,6 +58,7 @@ describe("Etapa de prova social", () => {
     const Component = Route.options.component;
     if (!Component) throw new Error("Tela inicial ausente");
     render(<Component />);
+    expect(screen.getByRole("img").getAttribute("src")).toContain("criadora-bolsas-croche.webp");
     expect(screen.queryByRole("heading", { name: "Quem já começou está amando" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Quero receber meu plano personalizado" })).not.toBeInTheDocument();
     fireEvent.click(
