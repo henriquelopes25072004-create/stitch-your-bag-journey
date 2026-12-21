@@ -107,7 +107,7 @@ export function TrainingPreviewScreen({answers}:{answers:QuizAnswers}) {
        />
        <p className="font-serif text-xl text-primary max-[365px]:text-base">Formação Completa + 4 Bônus</p>
        <p className="font-serif text-4xl text-primary">R$ 37,90</p>
-       <a href="#checkout-completo" className="mt-4 flex min-h-14 items-center justify-center rounded-full bg-cta px-4 font-bold text-cta-foreground">
+       <a href="https://pay.cakto.com.br/nyib7w7_1515557" className="mt-4 flex min-h-14 items-center justify-center rounded-full bg-cta px-4 font-bold text-cta-foreground">
          QUERO COMPRAR A FORMAÇÃO
        </a>
      </div>
